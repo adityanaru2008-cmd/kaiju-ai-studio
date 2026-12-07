@@ -1,3 +1,4 @@
+
 name: Build KAIJU AI STUDIO APK
 
 on:
@@ -17,8 +18,7 @@ jobs:
       - name: Extract Android project
         run: |
           unzip -o kaiju_ai_studio_android_starter.zip -d project
-          cd project
-          find . -maxdepth 3 -type f
+          find project -maxdepth 3 -type f
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -26,15 +26,8 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Accept Android licenses
-        run: yes | sdkmanager --licenses
-
-      - name: Install Android SDK packages
-        run: |
-             sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
-
-      - name: Accept Android licenses
-        run: yes | sdkmanager --licenses
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -50,6 +43,7 @@ jobs:
         with:
           name: Kaiju-AI-Studio-APK
           path: project/app/build/outputs/apk/debug/app-debug.apk
+          
 
 
           
